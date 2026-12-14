@@ -68,7 +68,7 @@ public final class CloudStorageRestockManager {
 		}
 
 		// Any open screen pauses the automatic cycle; the manual button still works.
-		if (client.screen != null || !CloudStorageConfigs.Restock.ENABLED.getBooleanValue()) {
+		if (client.gui.screen() != null || !CloudStorageConfigs.Restock.ENABLED.getBooleanValue()) {
 			return;
 		}
 

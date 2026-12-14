@@ -11,8 +11,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
-import org.lwjgl.glfw.GLFW;
-
 public final class CustomAmountScreen extends Screen {
 	private final Screen parent;
 	private final String itemId;
@@ -89,7 +87,7 @@ public final class CustomAmountScreen extends Screen {
 
 	private void openRestockSettings() {
 		if (this.minecraft != null) {
-			this.minecraft.setScreen(new RestockSettingsScreen(this, this.parent, this.itemId, this.itemName));
+			this.minecraft.gui.setScreen(new RestockSettingsScreen(this, this.parent, this.itemId, this.itemName));
 		}
 	}
 
@@ -117,12 +115,12 @@ public final class CustomAmountScreen extends Screen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		if (event.key() == GLFW.GLFW_KEY_ENTER || event.key() == GLFW.GLFW_KEY_KP_ENTER) {
+		if (event.isConfirmation()) {
 			this.submit();
 			return true;
 		}
 
-		if (event.key() == GLFW.GLFW_KEY_ESCAPE) {
+		if (event.isEscape()) {
 			this.onClose();
 			return true;
 		}
@@ -141,8 +139,8 @@ public final class CustomAmountScreen extends Screen {
 		CloudStorageInteractionHandler.suppressClicksAfterClosing();
 		Screen returnScreen = this.parent;
 		this.minecraft.execute(() -> {
-			if (this.minecraft.screen == this) {
-				this.minecraft.setScreen(returnScreen);
+			if (this.minecraft.gui.screen() == this) {
+				this.minecraft.gui.setScreen(returnScreen);
 			}
 		});
 	}

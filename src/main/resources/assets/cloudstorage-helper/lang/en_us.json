@@ -37,6 +37,11 @@
 	"key.cloudstorage-helper.BUTTON_3": "Middle mouse",
 	"key.cloudstorage-helper.BUTTON_4": "Mouse 4",
 	"key.cloudstorage-helper.BUTTON_5": "Mouse 5",
+	"key.cloudstorage-helper.MOUSE_LEFT": "Left mouse",
+	"key.cloudstorage-helper.MOUSE_RIGHT": "Right mouse",
+	"key.cloudstorage-helper.MOUSE_MIDDLE": "Middle mouse",
+	"key.cloudstorage-helper.MOUSE_BACK": "Mouse 4",
+	"key.cloudstorage-helper.MOUSE_FORWARD": "Mouse 5",
 
 	"config.cloudstorage-helper.name.enableRender": "Enable Cloud Counts",
 	"config.cloudstorage-helper.prettyName.enableRender": "Enable Cloud Counts",

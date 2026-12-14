@@ -14,6 +14,8 @@ import com.cloudstoragerei.core.CloudStorageManager;
 import com.cloudstoragerei.core.CloudStorageRestockManager;
 import com.cloudstoragerei.gui.CustomAmountScreen;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 
@@ -131,16 +133,16 @@ public final class CloudStorageRestockOverlay {
 
 		Row row = layout.rows().get(index);
 
-		if (event.button() == 1) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
 			Restock.removeItem(row.itemId());
 			CloudStorageConfigs.saveFromClientThread();
 			return false;
 		}
 
-		if (event.button() == 0) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 			Minecraft client = Minecraft.getInstance();
 			long count = CloudStorageManager.getInstance().getCount(row.itemId());
-			client.setScreen(new CustomAmountScreen(screen, row.itemId(), row.name(), count));
+			client.gui.setScreen(new CustomAmountScreen(screen, row.itemId(), row.name(), count));
 			return false;
 		}
 

@@ -1,6 +1,6 @@
 # 梦幻之屿云仓辅助
 
-**Cloud Storage Helper** 是面向 Minecraft 26.1.2 / Fabric 的梦幻之屿服务器云仓辅助模组。
+**Cloud Storage Helper** 是面向 Minecraft 26.3 / Fabric 的梦幻之屿服务器云仓辅助模组。
 它通过服务器的 `ci` 指令同步云仓数据，让你不必反复打开云仓界面，就能直接查看库存并取出物品。
 
 ## 功能
@@ -19,24 +19,24 @@
 
 | 依赖 | 版本 |
 | --- | --- |
-| Minecraft | 26.1.2 |
-| Fabric Loader | 0.19.3+ |
-| Fabric API | 0.155.2+26.1.2 |
-| MaLiLib | 0.28.9 ~ 0.28.x |
+| Minecraft | 26.3 |
+| Fabric Loader | 0.20.1+ |
+| Fabric API | 0.169.4+26.3 |
+| MaLiLib | 0.30.3 ~ 0.30.x |
 | Java | 25+ |
 
 以下为可选依赖：
 
 | 依赖 | 版本 |
 | --- | --- |
-| REI | 26.1.819+ |
-| JEI | 29.37.0+ |
-| Litematica | 0.27.14+ |
+| REI | 26.3.825+ |
+| JEI | 31.24.0.132+ |
+| Litematica | 0.29.2+ |
 | Mod Menu | 任意版本 |
 
 ## 安装
 
-1. 为 Minecraft 26.1.2 安装 Fabric Loader。
+1. 为 Minecraft 26.3 安装 Fabric Loader。
 2. 将本模组与 MaLiLib 放入 `mods` 文件夹。
 3. 按需安装 REI、JEI、Litematica 或 Mod Menu。
 4. 若曾安装旧版 `cloudstorage-rei`，请先删除对应 jar，避免同一功能被加载两次。
@@ -47,7 +47,7 @@
 | --- | --- |
 | REI | 支持 |
 | JEI | 支持 |
-| EMI | 暂不支持，等待 EMI 发布官方 Minecraft 26.1.2 版本 |
+| EMI | 暂不支持，等待 EMI 发布官方 Minecraft 26.3 版本 |
 
 ## 默认按键
 

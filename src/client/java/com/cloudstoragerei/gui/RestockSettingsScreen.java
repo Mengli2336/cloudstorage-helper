@@ -117,7 +117,7 @@ public final class RestockSettingsScreen extends Screen {
 	@Override
 	public void onClose() {
 		this.commit();
-		this.minecraft.setScreen(this.parent);
+		this.minecraft.gui.setScreen(this.parent);
 	}
 
 	/**
@@ -133,7 +133,7 @@ public final class RestockSettingsScreen extends Screen {
 	private void onDone() {
 		this.commit();
 		CloudStorageInteractionHandler.suppressClicksAfterClosing();
-		this.minecraft.setScreen(this.doneTarget != null ? this.doneTarget : this.parent);
+		this.minecraft.gui.setScreen(this.doneTarget != null ? this.doneTarget : this.parent);
 	}
 
 	private void toggleEnabled() {

@@ -6,6 +6,7 @@ import com.cloudstoragerei.compat.ItemManagerAdapter;
 import com.cloudstoragerei.config.CloudStorageConfigs;
 
 import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.runtime.IJeiGuiRuntime;
 import mezz.jei.api.runtime.IJeiRuntime;
 
 import net.minecraft.client.gui.screens.Screen;
@@ -27,14 +28,21 @@ public final class CloudStorageJeiAdapter implements ItemManagerAdapter {
 	public ItemStack getHoveredItem(Screen screen, double mouseX, double mouseY) {
 		IJeiRuntime runtime = CloudStorageJeiPlugin.getRuntime();
 
-		if (runtime == null || !runtime.getIngredientListOverlay().isListDisplayed()) {
+		if (runtime == null || runtime.getGuiRuntime() == null) {
 			return null;
 		}
 
-		ItemStack stack = runtime.getIngredientListOverlay()
+		IJeiGuiRuntime guiRuntime = runtime.getGuiRuntime();
+
+		if (!guiRuntime.getIngredientListOverlay().isListDisplayed()) {
+			return null;
+		}
+
+		ItemStack stack = guiRuntime
+				.getIngredientListOverlay()
 				.getIngredientUnderMouse(VanillaTypes.ITEM_STACK);
 		return stack != null
 				? stack
-				: runtime.getBookmarkOverlay().getIngredientUnderMouse(VanillaTypes.ITEM_STACK);
+				: guiRuntime.getBookmarkOverlay().getIngredientUnderMouse(VanillaTypes.ITEM_STACK);
 	}
 }

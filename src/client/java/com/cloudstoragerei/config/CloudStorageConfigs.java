@@ -223,22 +223,22 @@ public final class CloudStorageConfigs implements IConfigHandler {
 		).apply(CONFIG_KEY);
 		public static final ConfigHotkey TAKE_ONE = new ConfigHotkey(
 				"takeOne",
-				"LEFT_SHIFT,BUTTON_1",
+				"LEFT_SHIFT,MOUSE_LEFT",
 				GUI_ACTION_SETTINGS
 		).apply(CONFIG_KEY);
 		public static final ConfigHotkey TAKE_STACK = new ConfigHotkey(
 				"takeStack",
-				"LEFT_SHIFT,BUTTON_2",
+				"LEFT_SHIFT,MOUSE_RIGHT",
 				GUI_ACTION_SETTINGS
 		).apply(CONFIG_KEY);
 		public static final ConfigHotkey OPEN_AMOUNT = new ConfigHotkey(
 				"openAmount",
-				"BUTTON_3",
+				"MOUSE_MIDDLE",
 				GUI_ACTION_SETTINGS
 		).apply(CONFIG_KEY);
 		public static final ConfigHotkey QUICK_TAKE = new ConfigHotkey(
 				"quickTake",
-				"BUTTON_4",
+				"MOUSE_BACK",
 				ANY_ACTION_SETTINGS
 		).apply(CONFIG_KEY);
 

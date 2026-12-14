@@ -25,7 +25,7 @@ public final class CloudStorageInteractionHandler {
 
 	public static boolean performAction(CloudStorageAction action) {
 		Minecraft client = Minecraft.getInstance();
-		Screen screen = client.screen;
+		Screen screen = client.gui.screen();
 
 		if (action == CloudStorageAction.QUICK_TAKE) {
 			return performQuickTake(client);
@@ -72,7 +72,7 @@ public final class CloudStorageInteractionHandler {
 	}
 
 	private static boolean performQuickTake(Minecraft client) {
-		Screen screen = client.screen;
+		Screen screen = client.gui.screen();
 
 		if (screen != null) {
 			return false;
@@ -153,7 +153,7 @@ public final class CloudStorageInteractionHandler {
 		Minecraft client = Minecraft.getInstance();
 		String itemName = stack.getHoverName().getString();
 
-		client.execute(() -> client.setScreen(
+		client.execute(() -> client.gui.setScreen(
 				new CustomAmountScreen(parent, itemId.toString(), itemName, count)
 		));
 	}
